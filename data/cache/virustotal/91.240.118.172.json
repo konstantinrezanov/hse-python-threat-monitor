@@ -1,0 +1,10 @@
+{
+  "malicious": 33,
+  "suspicious": 4,
+  "harmless": 9,
+  "undetected": 26,
+  "reputation": -25,
+  "as_owner": "Chang Way Technologies Co. Limited",
+  "country": "HK",
+  "last_analysis_date": 1765000000
+}

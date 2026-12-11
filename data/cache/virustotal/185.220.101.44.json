@@ -1,0 +1,10 @@
+{
+  "malicious": 8,
+  "suspicious": 2,
+  "harmless": 25,
+  "undetected": 37,
+  "reputation": -9,
+  "as_owner": "Tor Exit Node",
+  "country": "DE",
+  "last_analysis_date": 1765000000
+}

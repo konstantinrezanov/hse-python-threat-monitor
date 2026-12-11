@@ -1,0 +1,330 @@
+{
+  "generated_at": "2026-12-11T03:16:32+03:00",
+  "meta": {
+    "plots": [
+      "/home/konstantinrezanov/projects/hse-python-threat-monitor/out/top_ips.png",
+      "/home/konstantinrezanov/projects/hse-python-threat-monitor/out/risk_levels.png"
+    ],
+    "report_files": [
+      "/home/konstantinrezanov/projects/hse-python-threat-monitor/out/report.json",
+      "/home/konstantinrezanov/projects/hse-python-threat-monitor/out/report.csv"
+    ],
+    "sources": {
+      "suricata": "data/suricata/eve.json",
+      "virustotal": "cache",
+      "vulners": "cache"
+    },
+    "settings": {
+      "cvss_threshold": 7.0,
+      "dns_threshold": 20,
+      "offline": false
+    },
+    "formula": "risk = 0.40*CVSS + 0.30*VT + 0.30*FREQ",
+    "actions": [
+      {
+        "src_ip": "45.155.205.233",
+        "risk_level": "критический",
+        "risk_score": 8.96,
+        "actions": [
+          "block",
+          "simulated"
+        ]
+      },
+      {
+        "src_ip": "91.240.118.172",
+        "risk_level": "критический",
+        "risk_score": 8.29,
+        "actions": [
+          "block",
+          "simulated"
+        ]
+      },
+      {
+        "src_ip": "5.188.206.14",
+        "risk_level": "высокий",
+        "risk_score": 6.6,
+        "actions": [
+          "simulated"
+        ]
+      },
+      {
+        "src_ip": "193.32.162.91",
+        "risk_level": "высокий",
+        "risk_score": 6.37,
+        "actions": [
+          "simulated"
+        ]
+      },
+      {
+        "src_ip": "185.220.101.44",
+        "risk_level": "высокий",
+        "risk_score": 6.05,
+        "actions": [
+          "simulated"
+        ]
+      },
+      {
+        "src_ip": "80.66.75.35",
+        "risk_level": "высокий",
+        "risk_score": 6.0,
+        "actions": [
+          "simulated"
+        ]
+      },
+      {
+        "src_ip": "10.1.5.23",
+        "risk_level": "средний",
+        "risk_score": 3.0,
+        "actions": [
+          "log"
+        ]
+      },
+      {
+        "src_ip": "10.1.5.11",
+        "risk_level": "низкий",
+        "risk_score": 2.4,
+        "actions": [
+          "log"
+        ]
+      },
+      {
+        "src_ip": "10.1.5.40",
+        "risk_level": "низкий",
+        "risk_score": 1.2,
+        "actions": [
+          "log"
+        ]
+      },
+      {
+        "src_ip": "104.21.44.9",
+        "risk_level": "низкий",
+        "risk_score": 0.9,
+        "actions": [
+          "log"
+        ]
+      },
+      {
+        "src_ip": "10.1.5.50",
+        "risk_level": "низкий",
+        "risk_score": 0.9,
+        "actions": [
+          "log"
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "events_total": 154,
+    "alerts_total": 68,
+    "dns_total": 86,
+    "unique_ips": 11,
+    "threats_total": 11,
+    "levels": {
+      "критический": 2,
+      "высокий": 4,
+      "средний": 1,
+      "низкий": 4
+    },
+    "max_risk_score": 8.96
+  },
+  "threats": [
+    {
+      "src_ip": "45.155.205.233",
+      "events": 18,
+      "alerts": 18,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 1,
+      "cves": "CVE-2021-44228",
+      "signatures": "ET EXPLOIT Apache Log4j RCE Attempt (CVE-2021-44228)",
+      "vt_malicious": 47,
+      "vt_total": 72,
+      "vt_score": 6.53,
+      "max_cvss": 10.0,
+      "cvss_factor": 10.0,
+      "risk_score": 8.96,
+      "risk_level": "критический",
+      "sources": "suricata, virustotal:cache, vulners:api/cache"
+    },
+    {
+      "src_ip": "91.240.118.172",
+      "events": 37,
+      "alerts": 9,
+      "dns_queries": 28,
+      "dns_max_burst": 22,
+      "max_severity": 1,
+      "cves": "CVE-2023-23397",
+      "signatures": "ET TROJAN Possible C2 Beacon over HTTPS (CVE-2023-23397)",
+      "vt_malicious": 33,
+      "vt_total": 72,
+      "vt_score": 4.58,
+      "max_cvss": 9.8,
+      "cvss_factor": 9.8,
+      "risk_score": 8.29,
+      "risk_level": "критический",
+      "sources": "suricata, virustotal:cache, vulners:api/cache"
+    },
+    {
+      "src_ip": "5.188.206.14",
+      "events": 7,
+      "alerts": 7,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 1,
+      "cves": "CVE-2017-5638",
+      "signatures": "ET WEB_SERVER Apache Struts2 Remote Code Execution (CVE-2017-5638)",
+      "vt_malicious": 12,
+      "vt_total": 72,
+      "vt_score": 1.67,
+      "max_cvss": 10.0,
+      "cvss_factor": 10.0,
+      "risk_score": 6.6,
+      "risk_level": "высокий",
+      "sources": "suricata, virustotal:cache, vulners:api/cache"
+    },
+    {
+      "src_ip": "193.32.162.91",
+      "events": 14,
+      "alerts": 14,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 2,
+      "cves": "CVE-2024-6387",
+      "signatures": "ET SCAN SSH Brute Force Attempt (CVE-2024-6387)",
+      "vt_malicious": 3,
+      "vt_total": 72,
+      "vt_score": 0.42,
+      "max_cvss": 8.1,
+      "cvss_factor": 8.1,
+      "risk_score": 6.37,
+      "risk_level": "высокий",
+      "sources": "suricata, virustotal:cache, vulners:api/cache"
+    },
+    {
+      "src_ip": "185.220.101.44",
+      "events": 6,
+      "alerts": 6,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 2,
+      "cves": "CVE-2020-1938",
+      "signatures": "ET SCAN Apache Tomcat AJP Local File Inclusion (CVE-2020-1938)",
+      "vt_malicious": 8,
+      "vt_total": 72,
+      "vt_score": 1.11,
+      "max_cvss": 9.8,
+      "cvss_factor": 9.8,
+      "risk_score": 6.05,
+      "risk_level": "высокий",
+      "sources": "suricata, virustotal:cache, vulners:api/cache"
+    },
+    {
+      "src_ip": "80.66.75.35",
+      "events": 4,
+      "alerts": 4,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 1,
+      "cves": "CVE-2019-0708",
+      "signatures": "ET EXPLOIT Possible BlueKeep RDP Exploit (CVE-2019-0708)",
+      "vt_malicious": 21,
+      "vt_total": 72,
+      "vt_score": 2.92,
+      "max_cvss": 9.8,
+      "cvss_factor": 9.8,
+      "risk_score": 6.0,
+      "risk_level": "высокий",
+      "sources": "suricata, virustotal:cache, vulners:api/cache"
+    },
+    {
+      "src_ip": "10.1.5.23",
+      "events": 50,
+      "alerts": 0,
+      "dns_queries": 50,
+      "dns_max_burst": 34,
+      "max_severity": 0,
+      "cves": "",
+      "signatures": "",
+      "vt_malicious": 0,
+      "vt_total": 0,
+      "vt_score": 0.0,
+      "max_cvss": 0.0,
+      "cvss_factor": 0.0,
+      "risk_score": 3.0,
+      "risk_level": "средний",
+      "sources": "suricata"
+    },
+    {
+      "src_ip": "10.1.5.11",
+      "events": 8,
+      "alerts": 0,
+      "dns_queries": 8,
+      "dns_max_burst": 3,
+      "max_severity": 0,
+      "cves": "",
+      "signatures": "",
+      "vt_malicious": 0,
+      "vt_total": 0,
+      "vt_score": 0.0,
+      "max_cvss": 0.0,
+      "cvss_factor": 0.0,
+      "risk_score": 2.4,
+      "risk_level": "низкий",
+      "sources": "suricata"
+    },
+    {
+      "src_ip": "10.1.5.40",
+      "events": 4,
+      "alerts": 4,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 3,
+      "cves": "",
+      "signatures": "ET POLICY Internal Host Retrieving External IP via HTTP",
+      "vt_malicious": 0,
+      "vt_total": 0,
+      "vt_score": 0.0,
+      "max_cvss": 0.0,
+      "cvss_factor": 0.0,
+      "risk_score": 1.2,
+      "risk_level": "низкий",
+      "sources": "suricata"
+    },
+    {
+      "src_ip": "104.21.44.9",
+      "events": 3,
+      "alerts": 3,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 3,
+      "cves": "",
+      "signatures": "ET POLICY Suspicious User-Agent (curl-like)",
+      "vt_malicious": 0,
+      "vt_total": 0,
+      "vt_score": 0.0,
+      "max_cvss": 0.0,
+      "cvss_factor": 0.0,
+      "risk_score": 0.9,
+      "risk_level": "низкий",
+      "sources": "suricata"
+    },
+    {
+      "src_ip": "10.1.5.50",
+      "events": 3,
+      "alerts": 3,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 3,
+      "cves": "",
+      "signatures": "ET SCAN Nmap Scripting Engine User-Agent Detected",
+      "vt_malicious": 0,
+      "vt_total": 0,
+      "vt_score": 0.0,
+      "max_cvss": 0.0,
+      "cvss_factor": 0.0,
+      "risk_score": 0.9,
+      "risk_level": "низкий",
+      "sources": "suricata"
+    }
+  ]
+}

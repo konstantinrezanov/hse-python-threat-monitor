@@ -1,0 +1,10 @@
+{
+  "malicious": 47,
+  "suspicious": 3,
+  "harmless": 12,
+  "undetected": 10,
+  "reputation": -38,
+  "as_owner": "PQ HOSTING PLUS S.R.L.",
+  "country": "RU",
+  "last_analysis_date": 1765000000
+}

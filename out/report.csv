@@ -1,0 +1,12 @@
+src_ip,events,alerts,dns_queries,dns_max_burst,max_severity,cves,signatures,vt_malicious,vt_total,vt_score,max_cvss,cvss_factor,risk_score,risk_level,sources
+45.155.205.233,18,18,0,0,1,CVE-2021-44228,ET EXPLOIT Apache Log4j RCE Attempt (CVE-2021-44228),47,72,6.53,10.0,10.0,8.96,критический,"suricata, virustotal:cache, vulners:api/cache"
+91.240.118.172,37,9,28,22,1,CVE-2023-23397,ET TROJAN Possible C2 Beacon over HTTPS (CVE-2023-23397),33,72,4.58,9.8,9.8,8.29,критический,"suricata, virustotal:cache, vulners:api/cache"
+5.188.206.14,7,7,0,0,1,CVE-2017-5638,ET WEB_SERVER Apache Struts2 Remote Code Execution (CVE-2017-5638),12,72,1.67,10.0,10.0,6.6,высокий,"suricata, virustotal:cache, vulners:api/cache"
+193.32.162.91,14,14,0,0,2,CVE-2024-6387,ET SCAN SSH Brute Force Attempt (CVE-2024-6387),3,72,0.42,8.1,8.1,6.37,высокий,"suricata, virustotal:cache, vulners:api/cache"
+185.220.101.44,6,6,0,0,2,CVE-2020-1938,ET SCAN Apache Tomcat AJP Local File Inclusion (CVE-2020-1938),8,72,1.11,9.8,9.8,6.05,высокий,"suricata, virustotal:cache, vulners:api/cache"
+80.66.75.35,4,4,0,0,1,CVE-2019-0708,ET EXPLOIT Possible BlueKeep RDP Exploit (CVE-2019-0708),21,72,2.92,9.8,9.8,6.0,высокий,"suricata, virustotal:cache, vulners:api/cache"
+10.1.5.23,50,0,50,34,0,,,0,0,0.0,0.0,0.0,3.0,средний,suricata
+10.1.5.11,8,0,8,3,0,,,0,0,0.0,0.0,0.0,2.4,низкий,suricata
+10.1.5.40,4,4,0,0,3,,ET POLICY Internal Host Retrieving External IP via HTTP,0,0,0.0,0.0,0.0,1.2,низкий,suricata
+104.21.44.9,3,3,0,0,3,,ET POLICY Suspicious User-Agent (curl-like),0,0,0.0,0.0,0.0,0.9,низкий,suricata
+10.1.5.50,3,3,0,0,3,,ET SCAN Nmap Scripting Engine User-Agent Detected,0,0,0.0,0.0,0.0,0.9,низкий,suricata

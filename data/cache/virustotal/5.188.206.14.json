@@ -1,0 +1,10 @@
+{
+  "malicious": 12,
+  "suspicious": 6,
+  "harmless": 18,
+  "undetected": 36,
+  "reputation": -17,
+  "as_owner": "OBSL Ltda",
+  "country": "RU",
+  "last_analysis_date": 1765000000
+}

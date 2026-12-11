@@ -1,0 +1,10 @@
+{
+  "malicious": 21,
+  "suspicious": 2,
+  "harmless": 15,
+  "undetected": 34,
+  "reputation": -20,
+  "as_owner": "Tisoped Ltd",
+  "country": "RU",
+  "last_analysis_date": 1765000000
+}
