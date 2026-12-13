@@ -36,6 +36,21 @@ def _extract_cvss(document: dict) -> float | None:
     return None
 
 
+def parse_documents(body: dict, cve: str) -> dict | None:
+    """Разбирает ответ API Vulners: {"result": "OK", "data": {"documents": {...}}}."""
+    if not isinstance(body, dict) or body.get("result") != "OK":
+        return None
+    documents = ((body.get("data") or {}).get("documents")) or {}
+    document = documents.get(cve) or (next(iter(documents.values())) if documents else {})
+    if not document:
+        return None
+    return {
+        "cvss": _extract_cvss(document),
+        "title": document.get("title"),
+        "published": document.get("published"),
+    }
+
+
 class VulnersClient:
     def __init__(self, api_key: str | None, cache_dir: Path, timeout: float = 10.0, offline: bool = False):
         self.api_key = api_key
@@ -104,15 +119,7 @@ class VulnersClient:
                 log.warning("Vulners: запрос по %s отклонён (%s)", cve, body.get("result"))
                 return None
 
-            documents = (body.get("data") or {}).get("documents") or {}
-            document = documents.get(cve) or (next(iter(documents.values())) if documents else {})
-            if not document:
-                return None
-            return {
-                "cvss": _extract_cvss(document),
-                "title": document.get("title"),
-                "published": document.get("published"),
-            }
+            return parse_documents(body, cve)
         return None
 
     def cve_report(self, cve: str) -> dict:

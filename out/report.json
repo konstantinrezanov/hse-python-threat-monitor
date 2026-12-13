@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:16:32+03:00",
+  "generated_at": "2026-12-13T21:27:40+03:00",
   "meta": {
     "plots": [
       "/home/konstantinrezanov/projects/hse-python-threat-monitor/out/top_ips.png",
@@ -42,7 +42,7 @@
       {
         "src_ip": "5.188.206.14",
         "risk_level": "высокий",
-        "risk_score": 6.6,
+        "risk_score": 6.52,
         "actions": [
           "simulated"
         ]
@@ -176,9 +176,9 @@
       "vt_malicious": 12,
       "vt_total": 72,
       "vt_score": 1.67,
-      "max_cvss": 10.0,
-      "cvss_factor": 10.0,
-      "risk_score": 6.6,
+      "max_cvss": 9.8,
+      "cvss_factor": 9.8,
+      "risk_score": 6.52,
       "risk_level": "высокий",
       "sources": "suricata, virustotal:cache, vulners:api/cache"
     },

@@ -36,6 +36,18 @@ def _normalise(attributes: dict) -> dict:
     }
 
 
+def parse_response(payload: dict) -> dict | None:
+    """Разбирает ответ API v3: {"data": {"attributes": {...}}}.
+
+    Вынесено отдельной функцией, чтобы формат ответа можно было проверить
+    тестом на реальном примере, не обращаясь к сети.
+    """
+    attributes = ((payload or {}).get("data") or {}).get("attributes")
+    if not attributes:
+        return None
+    return _normalise(attributes)
+
+
 class VirusTotalClient:
     def __init__(self, api_key: str | None, cache_dir: Path, timeout: float = 10.0, offline: bool = False):
         self.api_key = api_key
@@ -84,8 +96,10 @@ class VirusTotalClient:
                 continue
 
             if response.status_code == 200:
-                payload = response.json()
-                return _normalise(payload.get("data", {}).get("attributes", {}))
+                parsed = parse_response(response.json())
+                if parsed is None:
+                    log.warning("VirusTotal: в ответе по %s нет атрибутов", ip)
+                return parsed
             if response.status_code == 404:
                 # IP ещё не встречался VirusTotal — это не ошибка
                 log.info("VirusTotal: отчёта по %s нет", ip)
