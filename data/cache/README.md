@@ -8,9 +8,10 @@
 
 | Поле | Происхождение |
 |---|---|
-| `cvss` в `vulners/*.json` | настоящие оценки CVSS, сверены с MITRE CVE Services (11.12.2026) |
-| `as_owner`, `country` в `virustotal/*.json` | настоящие владельцы сетей и страны по RDAP (11.12.2026) |
-| `malicious`, `suspicious`, `harmless`, `undetected`, `reputation` | **демонстрационные значения**: реальные счётчики детекций отдаёт только API по ключу, без ключа их взять неоткуда |
+| `cvss` в `vulners/*.json` | настоящие оценки CVSS (MITRE CVE Services) |
+| `published` в `vulners/*.json` | настоящие даты публикации CVE (MITRE CVE Services) |
+| `as_owner`, `country` в `virustotal/*.json` | настоящие владельцы сетей и страны (RDAP, 11.12.2026) |
+| `malicious`, `suspicious`, `harmless`, `undetected`, `reputation`, `last_analysis_date` | **демонстрационные значения**: реальные счётчики детекций и дату проверки отдаёт только API по ключу, без ключа их взять неоткуда |
 
 То есть структура ответов и «география» адресов настоящие, а количество
 детекций условное — оно нужно, чтобы логика оценки риска работала на примере.
