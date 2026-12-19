@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:28:34+03:00",
+  "generated_at": "2026-12-19T17:19:46+03:00",
   "meta": {
     "plots": [
       "/home/konstantinrezanov/projects/hse-python-threat-monitor/out/top_ips.png",
@@ -11,8 +11,8 @@
     ],
     "sources": {
       "suricata": "data/suricata/eve.json",
-      "virustotal": "cache",
-      "vulners": "cache"
+      "virustotal": "api",
+      "vulners": "api"
     },
     "settings": {
       "cvss_threshold": 7.0,
@@ -23,26 +23,16 @@
     "actions": [
       {
         "src_ip": "45.155.205.233",
-        "risk_level": "критический",
-        "risk_score": 8.96,
+        "risk_level": "высокий",
+        "risk_score": 7.52,
         "actions": [
-          "block",
           "simulated"
         ]
       },
       {
         "src_ip": "91.240.118.172",
-        "risk_level": "критический",
-        "risk_score": 8.29,
-        "actions": [
-          "block",
-          "simulated"
-        ]
-      },
-      {
-        "src_ip": "5.188.206.14",
         "risk_level": "высокий",
-        "risk_score": 6.52,
+        "risk_score": 7.34,
         "actions": [
           "simulated"
         ]
@@ -58,17 +48,25 @@
       {
         "src_ip": "185.220.101.44",
         "risk_level": "высокий",
-        "risk_score": 6.05,
+        "risk_score": 6.21,
+        "actions": [
+          "simulated"
+        ]
+      },
+      {
+        "src_ip": "5.188.206.14",
+        "risk_level": "высокий",
+        "risk_score": 6.12,
         "actions": [
           "simulated"
         ]
       },
       {
         "src_ip": "80.66.75.35",
-        "risk_level": "высокий",
-        "risk_score": 6.0,
+        "risk_level": "средний",
+        "risk_score": 5.22,
         "actions": [
-          "simulated"
+          "log"
         ]
       },
       {
@@ -98,7 +96,7 @@
       {
         "src_ip": "104.21.44.9",
         "risk_level": "низкий",
-        "risk_score": 0.9,
+        "risk_score": 0.93,
         "actions": [
           "log"
         ]
@@ -120,12 +118,12 @@
     "unique_ips": 11,
     "threats_total": 11,
     "levels": {
-      "критический": 2,
-      "высокий": 4,
-      "средний": 1,
+      "критический": 0,
+      "высокий": 5,
+      "средний": 2,
       "низкий": 4
     },
-    "max_risk_score": 8.96
+    "max_risk_score": 7.52
   },
   "threats": [
     {
@@ -137,14 +135,14 @@
       "max_severity": 1,
       "cves": "CVE-2021-44228",
       "signatures": "ET EXPLOIT Apache Log4j RCE Attempt (CVE-2021-44228)",
-      "vt_malicious": 47,
-      "vt_total": 72,
-      "vt_score": 6.53,
+      "vt_malicious": 16,
+      "vt_total": 92,
+      "vt_score": 1.74,
       "max_cvss": 10.0,
       "cvss_factor": 10.0,
-      "risk_score": 8.96,
-      "risk_level": "критический",
-      "sources": "suricata, virustotal:cache, vulners:api/cache"
+      "risk_score": 7.52,
+      "risk_level": "высокий",
+      "sources": "suricata, virustotal:api, vulners:api"
     },
     {
       "src_ip": "91.240.118.172",
@@ -155,32 +153,14 @@
       "max_severity": 1,
       "cves": "CVE-2023-23397",
       "signatures": "ET TROJAN Possible C2 Beacon over HTTPS (CVE-2023-23397)",
-      "vt_malicious": 33,
-      "vt_total": 72,
-      "vt_score": 4.58,
+      "vt_malicious": 13,
+      "vt_total": 92,
+      "vt_score": 1.41,
       "max_cvss": 9.8,
       "cvss_factor": 9.8,
-      "risk_score": 8.29,
-      "risk_level": "критический",
-      "sources": "suricata, virustotal:cache, vulners:api/cache"
-    },
-    {
-      "src_ip": "5.188.206.14",
-      "events": 7,
-      "alerts": 7,
-      "dns_queries": 0,
-      "dns_max_burst": 0,
-      "max_severity": 1,
-      "cves": "CVE-2017-5638",
-      "signatures": "ET WEB_SERVER Apache Struts2 Remote Code Execution (CVE-2017-5638)",
-      "vt_malicious": 12,
-      "vt_total": 72,
-      "vt_score": 1.67,
-      "max_cvss": 9.8,
-      "cvss_factor": 9.8,
-      "risk_score": 6.52,
+      "risk_score": 7.34,
       "risk_level": "высокий",
-      "sources": "suricata, virustotal:cache, vulners:api/cache"
+      "sources": "suricata, virustotal:api, vulners:api"
     },
     {
       "src_ip": "193.32.162.91",
@@ -191,14 +171,14 @@
       "max_severity": 2,
       "cves": "CVE-2024-6387",
       "signatures": "ET SCAN SSH Brute Force Attempt (CVE-2024-6387)",
-      "vt_malicious": 3,
-      "vt_total": 72,
-      "vt_score": 0.42,
+      "vt_malicious": 4,
+      "vt_total": 92,
+      "vt_score": 0.43,
       "max_cvss": 8.1,
       "cvss_factor": 8.1,
       "risk_score": 6.37,
       "risk_level": "высокий",
-      "sources": "suricata, virustotal:cache, vulners:api/cache"
+      "sources": "suricata, virustotal:api, vulners:api"
     },
     {
       "src_ip": "185.220.101.44",
@@ -209,14 +189,32 @@
       "max_severity": 2,
       "cves": "CVE-2020-1938",
       "signatures": "ET SCAN Apache Tomcat AJP Local File Inclusion (CVE-2020-1938)",
-      "vt_malicious": 8,
-      "vt_total": 72,
-      "vt_score": 1.11,
+      "vt_malicious": 15,
+      "vt_total": 92,
+      "vt_score": 1.63,
       "max_cvss": 9.8,
       "cvss_factor": 9.8,
-      "risk_score": 6.05,
+      "risk_score": 6.21,
       "risk_level": "высокий",
-      "sources": "suricata, virustotal:cache, vulners:api/cache"
+      "sources": "suricata, virustotal:api, vulners:api"
+    },
+    {
+      "src_ip": "5.188.206.14",
+      "events": 7,
+      "alerts": 7,
+      "dns_queries": 0,
+      "dns_max_burst": 0,
+      "max_severity": 1,
+      "cves": "CVE-2017-5638",
+      "signatures": "ET WEB_SERVER Apache Struts2 Remote Code Execution (CVE-2017-5638)",
+      "vt_malicious": 3,
+      "vt_total": 92,
+      "vt_score": 0.33,
+      "max_cvss": 9.8,
+      "cvss_factor": 9.8,
+      "risk_score": 6.12,
+      "risk_level": "высокий",
+      "sources": "suricata, virustotal:api, vulners:api"
     },
     {
       "src_ip": "80.66.75.35",
@@ -227,14 +225,14 @@
       "max_severity": 1,
       "cves": "CVE-2019-0708",
       "signatures": "ET EXPLOIT Possible BlueKeep RDP Exploit (CVE-2019-0708)",
-      "vt_malicious": 21,
-      "vt_total": 72,
-      "vt_score": 2.92,
+      "vt_malicious": 3,
+      "vt_total": 92,
+      "vt_score": 0.33,
       "max_cvss": 9.8,
       "cvss_factor": 9.8,
-      "risk_score": 6.0,
-      "risk_level": "высокий",
-      "sources": "suricata, virustotal:cache, vulners:api/cache"
+      "risk_score": 5.22,
+      "risk_level": "средний",
+      "sources": "suricata, virustotal:api, vulners:api"
     },
     {
       "src_ip": "10.1.5.23",
@@ -299,14 +297,14 @@
       "max_severity": 3,
       "cves": "",
       "signatures": "ET POLICY Suspicious User-Agent (curl-like)",
-      "vt_malicious": 0,
-      "vt_total": 0,
-      "vt_score": 0.0,
+      "vt_malicious": 1,
+      "vt_total": 92,
+      "vt_score": 0.11,
       "max_cvss": 0.0,
       "cvss_factor": 0.0,
-      "risk_score": 0.9,
+      "risk_score": 0.93,
       "risk_level": "низкий",
-      "sources": "suricata"
+      "sources": "suricata, virustotal:api"
     },
     {
       "src_ip": "10.1.5.50",

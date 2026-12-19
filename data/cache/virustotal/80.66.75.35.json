@@ -1,10 +1,11 @@
 {
-  "malicious": 21,
-  "suspicious": 2,
-  "harmless": 15,
-  "undetected": 34,
-  "reputation": -20,
-  "as_owner": "Huize Holdings LLC (NET-USA)",
-  "country": "US",
-  "last_analysis_date": 1796803200
+  "malicious": 3,
+  "suspicious": 1,
+  "harmless": 52,
+  "undetected": 36,
+  "reputation": 0,
+  "as_owner": "ZhouyiSat Communications",
+  "country": "RU",
+  "last_analysis_date": 1788472767,
+  "source": "api"
 }

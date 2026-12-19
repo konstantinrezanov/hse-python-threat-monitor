@@ -1,0 +1,11 @@
+{
+  "malicious": 1,
+  "suspicious": 0,
+  "harmless": 54,
+  "undetected": 37,
+  "reputation": 0,
+  "as_owner": "Cloudflare, Inc.",
+  "country": null,
+  "last_analysis_date": 1797241820,
+  "source": "api"
+}

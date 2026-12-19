@@ -1,10 +1,11 @@
 {
-  "malicious": 47,
-  "suspicious": 3,
-  "harmless": 12,
-  "undetected": 10,
-  "reputation": -38,
-  "as_owner": "Cloud.ru (SberCloud), RU-CLOUDRU-20190919",
+  "malicious": 16,
+  "suspicious": 0,
+  "harmless": 43,
+  "undetected": 33,
+  "reputation": -39,
+  "as_owner": "Cloud.ru",
   "country": "RU",
-  "last_analysis_date": 1796803200
+  "last_analysis_date": 1797628986,
+  "source": "api"
 }

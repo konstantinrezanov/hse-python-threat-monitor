@@ -1,10 +1,11 @@
 {
-  "malicious": 3,
-  "suspicious": 5,
-  "harmless": 30,
-  "undetected": 34,
-  "reputation": -12,
-  "as_owner": "Techoff Srv Limited (DMZHOST)",
-  "country": "NL",
-  "last_analysis_date": 1796803200
+  "malicious": 4,
+  "suspicious": 4,
+  "harmless": 51,
+  "undetected": 33,
+  "reputation": 0,
+  "as_owner": "Unmanaged Ltd",
+  "country": "RO",
+  "last_analysis_date": 1793819433,
+  "source": "api"
 }

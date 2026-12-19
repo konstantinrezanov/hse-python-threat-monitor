@@ -153,7 +153,9 @@ def build_threats(
         max_cvss = max(scores, default=0.0)
         # в расчёт риска идёт только то, что опаснее порога из настроек
         relevant_cvss = max([score for score in scores if score >= cvss_threshold], default=0.0)
-        cvss_source = "api/cache" if scores else "none"
+        # откуда именно пришли оценки CVSS: из API или из сохранённых ответов
+        cve_sources = {(cve_reports.get(cve) or {}).get("source") for cve in bucket["cves"]} - {None}
+        cvss_source = "api" if "api" in cve_sources else ("cache" if "cache" in cve_sources else "none")
 
         events = bucket["events"]
         freq_part = frequency_factor(events)

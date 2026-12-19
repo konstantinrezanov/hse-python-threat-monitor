@@ -26,7 +26,7 @@ def sample_threats() -> pd.DataFrame:
                 "cvss_factor": 10.0,
                 "risk_score": 8.96,
                 "risk_level": "критический",
-                "sources": "suricata, virustotal:cache, vulners:api/cache",
+                "sources": "suricata, virustotal:cache, vulners:cache",
             },
             {
                 "src_ip": "10.1.5.11",

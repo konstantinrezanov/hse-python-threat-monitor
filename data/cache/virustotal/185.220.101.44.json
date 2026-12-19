@@ -1,10 +1,11 @@
 {
-  "malicious": 8,
+  "malicious": 15,
   "suspicious": 2,
-  "harmless": 25,
-  "undetected": 37,
-  "reputation": -9,
-  "as_owner": "ForPrivacyNET (TOR-EXIT)",
+  "harmless": 46,
+  "undetected": 29,
+  "reputation": 14,
+  "as_owner": "Stiftung Erneuerbare Freiheit",
   "country": "DE",
-  "last_analysis_date": 1796803200
+  "last_analysis_date": 1797665696,
+  "source": "api"
 }

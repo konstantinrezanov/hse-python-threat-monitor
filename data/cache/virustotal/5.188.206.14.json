@@ -1,10 +1,11 @@
 {
-  "malicious": 12,
-  "suspicious": 6,
-  "harmless": 18,
+  "malicious": 3,
+  "suspicious": 0,
+  "harmless": 53,
   "undetected": 36,
-  "reputation": -17,
-  "as_owner": "Technology Advanced Investment Limited (TAIL-NET)",
-  "country": "EU",
-  "last_analysis_date": 1796803200
+  "reputation": -3,
+  "as_owner": "Krez 999 Eood",
+  "country": "BG",
+  "last_analysis_date": 1796720627,
+  "source": "api"
 }

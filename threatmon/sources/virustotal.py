@@ -117,11 +117,12 @@ class VirusTotalClient:
         """Отчёт по IP. Всегда возвращает словарь, поле source говорит об источнике."""
         if self.live:
             data = self._request(ip)
-            if data is not None:
+            total = sum(int(data.get(key) or 0) for key in ("malicious", "suspicious", "harmless", "undetected")) if data else 0
+            if data is not None and total > 0:
                 data["source"] = "api"
                 self._write_cache(ip, data)
                 return data
-            log.info("VirusTotal недоступен, берём сохранённый отчёт по %s", ip)
+            log.info("VirusTotal недоступен или вернул пустой отчёт, берём сохранённый по %s", ip)
         cached = self._read_cache(ip)
         if cached is not None:
             return cached

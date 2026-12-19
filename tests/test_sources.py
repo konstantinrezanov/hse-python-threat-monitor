@@ -70,6 +70,64 @@ def test_vulners_response_is_parsed():
     assert "Log4Shell" in document["title"]
 
 
+def test_vulners_prefers_document_with_real_score():
+    # так выглядит настоящий ответ: CVELIST без оценки и NVD с CVSS 3.1
+    body = {
+        "result": "OK",
+        "data": {
+            "documents": {
+                "CVELIST:CVE-2017-5638": {
+                    "id": "CVELIST:CVE-2017-5638",
+                    "title": "CVE-2017-5638",
+                    "cvss": {"score": 0.0, "severity": "NONE", "version": "NONE"},
+                },
+                "NVD:CVE-2017-5638": {
+                    "id": "NVD:CVE-2017-5638",
+                    "title": "CVE-2017-5638",
+                    "cvss": {"score": 10.0, "severity": "HIGH", "version": "2.0"},
+                    "cvss3": {"cvssV31": {"version": "3.1", "baseScore": 9.8}},
+                    "metrics": {"nvd": {"cvss2": {"version": "2.0", "baseScore": 10.0}}},
+                },
+            }
+        },
+    }
+
+    document = vulners.parse_documents(body, "CVE-2017-5638")
+
+    assert document is not None
+    assert document["cvss"] == 9.8  # приоритет у CVSS 3.x
+
+
+def test_vulners_zero_score_is_treated_as_no_data():
+    body = {
+        "result": "OK",
+        "data": {"documents": {"CVELIST:CVE-2021-44228": {"cvss": {"score": 0.0, "version": "NONE"}}}},
+    }
+
+    document = vulners.parse_documents(body, "CVE-2021-44228")
+
+    assert document is not None
+    assert document["cvss"] is None
+
+
+def test_vulners_does_not_overwrite_cache_with_empty_score(tmp_path):
+    cache_dir = tmp_path / "cache" / "vulners"
+    cache_dir.mkdir(parents=True)
+    (cache_dir / "CVE-2021-44228.json").write_text(
+        json.dumps({"cvss": 10.0, "title": "Log4Shell", "published": "2021-12-10"}), encoding="utf-8"
+    )
+
+    client = vulners.VulnersClient(api_key="test", cache_dir=tmp_path / "cache", offline=False)
+    client._request = lambda cve: {"cvss": None, "title": None, "published": None}  # API не дал оценки
+
+    report = client.cve_report("CVE-2021-44228")
+
+    assert report["source"] == "cache"
+    assert report["cvss"] == 10.0
+    saved = json.loads((cache_dir / "CVE-2021-44228.json").read_text(encoding="utf-8"))
+    assert saved["cvss"] == 10.0
+
+
 def test_vulners_rejected_request_gives_none():
     assert vulners.parse_documents({"result": "error"}, "CVE-2021-44228") is None
     assert vulners.parse_documents({"result": "OK", "data": {}}, "CVE-2021-44228") is None
